@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FM48.IQA Hazardous Transportation Inspection Form (Online)</title>
+  <style>
+    :root {
+      --border: #000;
+      --muted: #444;
+      --gap: 10px;
+      --font: "Segoe UI", Arial, Helvetica, sans-serif;
+      --small: 12px;
+      --normal: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #f6f6f6;
+      font-family: var(--font);
+      color: #000;
+      font-size: var(--normal);
+      line-height: 1.3;
+    }
+    .page {
+      background: #fff;
+      max-width: 900px;
+      margin: 12px auto;
+      padding: 24px;
+      border: 1px solid #ddd;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    h1, h2, h3, h4 {
+      margin: 0 0 8px 0;
+      font-weight: 600;
+    }
+    h1 { font-size: 20px; text-align: center; text-decoration: underline; }
+    h2 { font-size: 16px; margin-top: 18px; }
+    label { display: block; margin: 6px 0 4px; font-weight: 600; }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gap);
+    }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--gap); }
+    .full { grid-column: 1 / -1; }
+    input[type="text"],
+    input[type="datetime-local"],
+    input[type="date"],
+    input[type="time"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #000;
+      border-radius: 2px;
+      font-size: var(--normal);
+      background: #fff;
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    .line {
+      border-bottom: 1px dashed #000;
+      height: 28px;
+      position: relative;
+    }
+    .inline {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 8px;
+      align-items: center;
+      margin: 6px 0;
+    }
+    .muted { color: var(--muted); font-size: var(--small); }
+    .section {
+      border: 1px solid var(--border);
+      padding: 12px;
+      margin: 16px 0;
+    }
+    .subtle {
+      border: 1px dashed #999;
+      padding: 10px;
+    }
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: var(--normal);
+    }
+    .table th, .table td {
+      border: 1px solid #000;
+      padding: 6px 8px;
+      vertical-align: top;
+    }
+    .table th { background: #efefef; font-weight: 700; text-align: left; }
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      gap: 8px;
+      align-items: start;
+    }
+    .check-cols {
+      display: grid;
+      grid-template-columns: auto auto auto;
+      gap: 12px;
+      justify-content: start;
+      white-space: nowrap;
+    }
+    .checkbox {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    button {
+      appearance: none;
+      border: 1px solid #000;
+      background: #1a73e8;
+      color: #fff;
+      padding: 10px 14px;
+      font-size: 14px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button.secondary { background: #666; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .note { font-size: 12px; color: #333; }
+    .hr {
+      border-top: 1px solid #000; margin: 12px 0;
+    }
+    @media (max-width: 640px) {
+      .row, .row-3, .inline { grid-template-columns: 1fr; }
+      .check-grid { grid-template-columns: 1fr; }
+      .check-cols { grid-template-columns: auto auto auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>FM48.IQA Hazardous Transportation Inspection Form</h1>
+
+    <div class="inline">
+      <div>No. (yy/###)</div>
+      <input type="text" id="no_ref" placeholder="e.g., 25/123" />
+    </div>
+
+    <div class="section">
+      <h2>Details of transporting company</h2>
+      <label>Name and physical address of the transport company:</label>
+      <textarea id="company_details" placeholder="Name and address..."></textarea>
+      <div class="inline">
+        <div>Name</div>
+        <input type="text" id="company_name" />
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Section A: Inspector’s Details</h2>
+      <div class="row">
+        <div>
+          <label>Inspector’s Name</label>
+          <input type="text" id="inspector_name" />
+        </div>
+        <div>
+          <label>Signature (type name)</label>
+          <input type="text" id="inspector_signature" placeholder="Signature" />
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Port of Entry</label>
+          <input type="text" id="port_of_entry" />
+        </div>
+        <div class="row">
+          <div>
+            <label>Date</label>
+            <input type="date" id="inspection_date" />
+          </div>
+          <div>
+            <label>Time</label>
+            <input type="time" id="inspection_time" />
+          </div>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+      <h3>Endorsing Officer (for restricted hazardous materials / waste)</h3>
+      <div class="row">
+        <div>
+          <label>Name of Inspector</label>
+          <input type="text" id="endorse1_name" />
+        </div>
+        <div>
+          <label>Signature (type name)</label>
+          <input type="text" id="endorse1_signature" />
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Date</label>
+          <input type="date" id="endorse1_date" />
+        </div>
+        <div>
+          <label>Time</label>
+          <input type="time" id="endorse1_time" />
+        </div>
+      </div>
+
+      <label>Inspection Comments</label>
+      <textarea id="endorse1_comments"></textarea>
+
+      <div class="hr"></div>
+      <h3>Endorsing Officer (Final Destination)</h3>
+      <div class="row">
+        <div>
+          <label>Name of Inspector</label>
+          <input type="text" id="endorse2_name" />
+        </div>
+        <div>
+          <label>Signature (type name)</label>
+          <input type="text" id="endorse2_signature" />
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Date</label>
+          <input type="date" id="endorse2_date" />
+        </div>
+        <div>
+          <label>Time</label>
+          <input type="time" id="endorse2_time" />
+        </div>
+      </div>
+
+      <label>Inspection Comments</label>
+      <textarea id="endorse2_comments"></textarea>
+    </div>
+
+    <div class="section">
+      <h2>Section B</h2>
+      <h3>Details of vehicle carrying hazardous substances</h3>
+      <div class="row">
+        <div>
+          <label>Name of driver</label>
+          <input type="text" id="driver_name" />
+        </div>
+        <div>
+          <label>Cell/Tell No</label>
+          <input type="text" id="driver_phone" />
+        </div>
+      </div>
+
+      <h3>Vehicle Registration Number(s):</h3>
+      <div class="row-3">
+        <div>
+          <label>Rigid</label>
+          <input type="text" id="reg_rigid" />
+        </div>
+        <div>
+          <label>Horse</label>
+          <input type="text" id="reg_horse" />
+        </div>
+        <div>
+          <label>Trailer 1</label>
+          <input type="text" id="reg_trailer1" />
+        </div>
+        <div>
+          <label>Trailer 2</label>
+          <input type="text" id="reg_trailer2" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Make</label>
+          <input type="text" id="vehicle_make" />
+        </div>
+        <div>
+          <label>Name of substance</label>
+          <input type="text" id="substance_name" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Hazard class</label>
+          <input type="text" id="hazard_class" />
+        </div>
+        <div>
+          <label>Net weight (Tonnes)</label>
+          <input type="number" step="0.001" id="net_weight" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="full">
+          <label>Amount due US$</label>
+          <input type="text" id="amount_due" />
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Section C: Vehicle check</h2>
+      <div class="muted">Tick Yes / No / N/A</div>
+      <table class="table" aria-label="Vehicle check">
+        <thead>
+          <tr>
+            <th style="width: 70%;">Check item</th>
+            <th style="width: 10%;">Yes</th>
+            <th style="width: 10%;">No</th>
+            <th style="width: 10%;">N/A</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. The vessel has valid documents to prove its road worthiness, e.g. certificate of fitness</td>
+            <td><input type="radio" name="c1" value="Yes" /></td>
+            <td><input type="radio" name="c1" value="No" /></td>
+            <td><input type="radio" name="c1" value="N/A" /></td>
+          </tr>
+          <tr>
+            <td>2. In the case of a bulk tanker, the tank is intact—no Leaks</td>
+            <td><input type="radio" name="c2" value="Yes" /></td>
+            <td><input type="radio" name="c2" value="No" /></td>
+            <td><input type="radio" name="c2" value="N/A" /></td>
+          </tr>
+          <tr>
+            <td>3. In the case of pre-packaged material, the packaging is intact</td>
+            <td><input type="radio" name="c3" value="Yes" /></td>
+            <td><input type="radio" name="c3" value="No" /></td>
+            <td><input type="radio" name="c3" value="N/A" /></td>
+          </tr>
+          <tr>
+            <td>4. The hazard warning panels are in place</td>
+            <td><input type="radio" name="c4" value="Yes" /></td>
+            <td><input type="radio" name="c4" value="No" /></td>
+            <td><input type="radio" name="c4" value="N/A" /></td>
+          </tr>
+          <tr>
+            <td>5. The hazard warning panels are correctly positioned</td>
+            <td><input type="radio" name="c5" value="Yes" /></td>
+            <td><input type="radio" name="c5" value="No" /></td>
+            <td><input type="radio" name="c5" value="N/A" /></td>
+          </tr>
+          <tr>
+            <td>6. The hazard warning panels are correctly labelled</td>
+            <td><input type="radio" name="c6" value="Yes" /></td>
+            <td><input type="radio" name="c6" value="No" /></td>
+            <td><input type="radio" name="c6" value="N/A" /></td>
+          </tr>
+          <tr>
+            <td>7. The Material Safety Datasheets (SDS) are readily available for use if necessary</td>
+            <td><input type="radio" name="c7" value="Yes" /></td>
+            <td><input type="radio" name="c7" value="No" /></td>
+            <td><input type="radio" name="c7" value="N/A" /></td>
+          </tr>
+          <tr>
+            <td>8. The UN number / GHS Labelling for the identification of the substance is in place and tallies with that in the SDS or TREM card</td>
+            <td><input type="radio" name="c8" value="Yes" /></td>
+            <td><input type="radio" name="c8" value="No" /></td>
+            <td><input type="radio" name="c8" value="N/A" /></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="controls">
+      <button id="sendEmailBtn">Send by Email</button>
+      <button id="downloadDocxBtn" class="secondary">Download .docx</button>
+      <span class="note">Online-only workflow supported. Configure email recipient in EmailJS.</span>
+    </div>
+  </div>
+
+  <!-- Dependencies: docx (for Word generation), EmailJS (for email) -->
+  <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+  <script>
+    // Initialize EmailJS (replace with your Public Key)
+    // Get free at https://www.emailjs.com/
+    // After signup:
+    // 1) Create an Email Service (e.g., Gmail/Outlook)
+    // 2) Create an Email Template, add variables to match below payload
+    // 3) Get SERVICE_ID, TEMPLATE_ID, PUBLIC_KEY
+    emailjs.init({ publicKey: "YOUR_EMAILJS_PUBLIC_KEY" });
+
+    // Helper: collect form data
+    function getData() {
+      const val = id => document.getElementById(id)?.value?.trim() || "";
+      const radios = name => {
+        const el = document.querySelector('input[name="'+name+'"]:checked');
+        return el ? el.value : "";
+      };
+      return {
+        no_ref: val("no_ref"),
+        company_details: val("company_details"),
+        company_name: val("company_name"),
+        inspector_name: val("inspector_name"),
+        inspector_signature: val("inspector_signature"),
+        port_of_entry: val("port_of_entry"),
+        inspection_date: val("inspection_date"),
+        inspection_time: val("inspection_time"),
+        endorse1_name: val("endorse1_name"),
+        endorse1_signature: val("endorse1_signature"),
+        endorse1_date: val("endorse1_date"),
+        endorse1_time: val("endorse1_time"),
+        endorse1_comments: val("endorse1_comments"),
+        endorse2_name: val("endorse2_name"),
+        endorse2_signature: val("endorse2_signature"),
+        endorse2_date: val("endorse2_date"),
+        endorse2_time: val("endorse2_time"),
+        endorse2_comments: val("endorse2_comments"),
+        driver_name: val("driver_name"),
+        driver_phone: val("driver_phone"),
+        reg_rigid: val("reg_rigid"),
+        reg_horse: val("reg_horse"),
+        reg_trailer1: val("reg_trailer1"),
+        reg_trailer2: val("reg_trailer2"),
+        vehicle_make: val("vehicle_make"),
+        substance_name: val("substance_name"),
+        hazard_class: val("hazard_class"),
+        net_weight: val("net_weight"),
+        amount_due: val("amount_due"),
+        c1: radios("c1"), c2: radios("c2"), c3: radios("c3"), c4: radios("c4"),
+        c5: radios("c5"), c6: radios("c6"), c7: radios("c7"), c8: radios("c8"),
+      };
+    }
+
+    // Build a .docx mirroring the Word layout
+    async function buildDocx(data) {
+      const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, HeadingLevel, BorderStyle } = docx;
+
+      const title = new Paragraph({
+        text: "FM48.IQA Hazardous Transportation Inspection Form",
+        heading: HeadingLevel.HEADING_1,
+        alignment: AlignmentType.CENTER,
+      });
+
+      const lines = (label, val) => new Paragraph({
+        children: [
+          new TextRun({ text: label, bold: true }),
+          new TextRun({ text: " " + (val || ""), bold: false })
+        ]
+      });
+
+      const sectionTitle = t => new Paragraph({ text: t, heading: HeadingLevel.HEADING_2 });
+
+      const makeRow = (label, value) =>
+        new Paragraph({ children: [ new TextRun({ text: label + ": ", bold: true }), new TextRun(value || "") ] });
+
+      const checkRow = (num, text, v) => new TableRow({
+        children: [
+          new TableCell({ children: [ new Paragraph(`${num}. ${text}`) ] }),
+          new TableCell({ children: [ new Paragraph(v==="Yes" ? "✔" : "") ] }),
+          new TableCell({ children: [ new Paragraph(v==="No" ? "✔" : "") ] }),
+          new TableCell({ children: [ new Paragraph(v==="N/A" ? "✔" : "") ] }),
+        ]
+      });
+
+      const vehicleTable = new Table({
+        width: { size: 100, type: WidthType.PERCENTAGE },
+        rows: [
+          new TableRow({
+            children: [
+              new TableCell({ children: [ new Paragraph({ text: "Check item", bold: true }) ] }),
+              new TableCell({ children: [ new Paragraph({ text: "Yes", bold: true }) ] }),
+              new TableCell({ children: [ new Paragraph({ text: "No", bold: true }) ] }),
+              new TableCell({ children: [ new Paragraph({ text: "N/A", bold: true }) ] }),
+            ]
+          }),
+          checkRow(1, "The vessel has valid documents to prove its road worthiness, e.g. certificate of fitness", data.c1),
+          checkRow(2, "In the case of a bulk tanker, the tank is intact—no Leaks", data.c2),
+          checkRow(3, "In the case of pre-packaged material, the packaging is intact", data.c3),
+          checkRow(4, "The hazard warning panels are in place", data.c4),
+          checkRow(5, "The hazard warning panels are correctly positioned", data.c5),
+          checkRow(6, "The hazard warning panels are correctly labelled", data.c6),
+          checkRow(7, "The Material Safety Datasheets (SDS) are readily available for use if necessary", data.c7),
+          checkRow(8, "The UN number / GHS Labelling for the identification of the substance is in place and tallies with that in the SDS or TREM card", data.c8),
+        ]
+      });
+
+      const doc = new Document({
+        sections: [{
+          properties: {},
+          children: [
+            title,
+            makeRow("No. (yy/###)", data.no_ref),
+            sectionTitle("Details of transporting company"),
+            makeRow("Name and physical address of the transport company", data.company_details),
+            makeRow("Name", data.company_name),
+
+            sectionTitle("Section A: Inspector’s Details"),
+            makeRow("Inspector’s Name", data.inspector_name),
+            makeRow("Signature", data.inspector_signature),
+            makeRow("Port of Entry", data.port_of_entry),
+            new Paragraph({ children: [
+              new TextRun({ text: "Date: ", bold: true }), new TextRun(data.inspection_date || ""),
+              new TextRun({ text: " Time: ", bold: true }), new TextRun(data.inspection_time || "")
+            ]}),
+
+            new Paragraph({ text: "Endorsing Officer (for restricted hazardous materials / waste)", bold: true }),
+            makeRow("Name of Inspector", data.endorse1_name),
+            makeRow("Signature", data.endorse1_signature),
+            new Paragraph({ children: [
+              new TextRun({ text: "Date: ", bold: true }), new TextRun(data.endorse1_date || ""),
+              new TextRun({ text: " Time: ", bold: true }), new TextRun(data.endorse1_time || "")
+            ]}),
+            makeRow("Inspection Comments", data.endorse1_comments),
+
+            new Paragraph({ text: "Endorsing Officer (Final Destination)", bold: true }),
+            makeRow("Name of Inspector", data.endorse2_name),
+            makeRow("Signature", data.endorse2_signature),
+            new Paragraph({ children: [
+              new TextRun({ text: "Date: ", bold: true }), new TextRun(data.endorse2_date || ""),
+              new TextRun({ text: " Time: ", bold: true }), new TextRun(data.endorse2_time || "")
+            ]}),
+            makeRow("Inspection Comments", data.endorse2_comments),
+
+            sectionTitle("Section B: Details of vehicle carrying hazardous substances"),
+            makeRow("Name of driver", data.driver_name),
+            makeRow("Cell/Tell No", data.driver_phone),
+            makeRow("Vehicle Registration Number(s) - Rigid", data.reg_rigid),
+            makeRow("Vehicle Registration Number(s) - Horse", data.reg_horse),
+            makeRow("Vehicle Registration Number(s) - Trailer 1", data.reg_trailer1),
+            makeRow("Vehicle Registration Number(s) - Trailer 2", data.reg_trailer2),
+            makeRow("Make", data.vehicle_make),
+            makeRow("Name of substance", data.substance_name),
+            makeRow("Hazard class", data.hazard_class),
+            makeRow("Net weight (Tonnes)", data.net_weight),
+            makeRow("Amount due US$", data.amount_due),
+
+            sectionTitle("Section C: Vehicle check"),
+            vehicleTable
+          ]
+        }]
+      });
+
+      const blob = await docx.Packer.toBlob(doc);
+      return blob;
+    }
+
+    function setLoading(loading) {
+      document.getElementById("sendEmailBtn").disabled = loading;
+      document.getElementById("downloadDocxBtn").disabled = loading;
+    }
+
+    async function downloadDocx() {
+      const data = getData();
+      const blob = await buildDocx(data);
+      const filename = `FM48_IQA_Inspection_${data.no_ref || new Date().toISOString().slice(0,10)}.docx`;
+      saveAs(blob, filename);
+    }
+
+    // Convert Blob to base64 for EmailJS attachment
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result.toString().split(",")[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function sendByEmail() {
+      try {
+        setLoading(true);
+        const data = getData();
+
+        // Build attachment (.docx)
+        const blob = await buildDocx(data);
+        const base64 = await blobToBase64(blob);
+
+        // Prepare EmailJS parameters
+        // Configure these in your EmailJS template with matching variables.
+        const templateParams = {
+          to_email: "RECIPIENT_EMAIL@EXAMPLE.COM", // set default or override in EmailJS template
+          subject: `FM48.IQA Inspection Form - ${data.no_ref || "No Ref"}`,
+          no_ref: data.no_ref,
+          company_details: data.company_details,
+          company_name: data.company_name,
+          inspector_name: data.inspector_name,
+          inspector_signature: data.inspector_signature,
+          port_of_entry: data.port_of_entry,
+          inspection_date: data.inspection_date,
+          inspection_time: data.inspection_time,
+          endorse1_name: data.endorse1_name,
+          endorse1_signature: data.endorse1_signature,
+          endorse1_date: data.endorse1_date,
+          endorse1_time: data.endorse1_time,
+          endorse1_comments: data.endorse1_comments,
+          endorse2_name: data.endorse2_name,
+          endorse2_signature: data.endorse2_signature,
+          endorse2_date: data.endorse2_date,
+          endorse2_time: data.endorse2_time,
+          endorse2_comments: data.endorse2_comments,
+          driver_name: data.driver_name,
+          driver_phone: data.driver_phone,
+          reg_rigid: data.reg_rigid,
+          reg_horse: data.reg_horse,
+          reg_trailer1: data.reg_trailer1,
+          reg_trailer2: data.reg_trailer2,
+          vehicle_make: data.vehicle_make,
+          substance_name: data.substance_name,
+          hazard_class: data.hazard_class,
+          net_weight: data.net_weight,
+          amount_due: data.amount_due,
+          c1: data.c1, c2: data.c2, c3: data.c3, c4: data.c4,
+          c5: data.c5, c6: data.c6, c7: data.c7, c8: data.c8,
+
+          // Attachment as base64; EmailJS expects array-like or single string with name + data
+          // Many templates use 'attachments' or 'attachment'
+          attachment: {
+            name: `FM48_IQA_Inspection_${data.no_ref || Date.now()}.docx`,
+            data: base64
+          }
+        };
+
+        // Replace with your IDs from EmailJS
+        const SERVICE_ID = "YOUR_EMAILJS_SERVICE_ID";
+        const TEMPLATE_ID = "YOUR_EMAILJS_TEMPLATE_ID";
+
+        await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams);
+
+        alert("Form sent successfully via email.");
+      } catch (err) {
+        console.error(err);
+        alert("Failed to send email. Check console and EmailJS config.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    document.getElementById("downloadDocxBtn").addEventListener("click", downloadDocx);
+    document.getElementById("sendEmailBtn").addEventListener("click", sendByEmail);
+  </script>
+</body>
+</html>
+	
